@@ -3,8 +3,8 @@ Contributors: mrebabi
 Author URI: https://github.com/MrEbabi
 Tags: woocommerce, order notification, order alert, popup notification, sound alert, new order
 Requires at least: 5.0
-Tested up to: 7.1.3
-Stable tag: 2.1.2
+Tested up to: 7.1.5
+Stable tag: 2.1.3
 License: GPL2
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 Text Domain: new-order-notification-for-woocommerce
@@ -47,7 +47,7 @@ If you’d like to suggest new features or report a bug, please contact:
 
 = Does this plugin work with the latest WordPress and WooCommerce versions? =
 
-The compatibility targets for this release are WordPress 7.1.3 and WooCommerce 11.2.1. You are welcome to report any issues so they can be fixed quickly.
+The compatibility targets for this release are WordPress 7.1.5 and WooCommerce 11.3.0. You are welcome to report any issues so they can be fixed quickly.
 
 = Can we still use the standard WooCommerce Orders page while using this plugin? =
 
@@ -61,6 +61,10 @@ Yes. You can still use the default WooCommerce Orders page. The popup and sound 
 4. Settings page for notifications.
 
 == Changelog ==
+
+= 2.1.3 =
+* Updated WordPress compatibility metadata to 7.1.5.
+* Updated WooCommerce compatibility metadata to 11.3.0.
 
 = 2.1.2 =
 * Updated WordPress compatibility metadata to 7.1.3.
