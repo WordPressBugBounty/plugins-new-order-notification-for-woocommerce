@@ -4,7 +4,7 @@ Author URI: https://github.com/MrEbabi
 Tags: woocommerce, order notification, order alert, popup notification, sound alert, new order
 Requires at least: 5.0
 Tested up to: 7.1.5
-Stable tag: 2.1.3
+Stable tag: 2.1.4
 License: GPL2
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 Text Domain: new-order-notification-for-woocommerce
@@ -61,6 +61,21 @@ Yes. You can still use the default WooCommerce Orders page. The popup and sound 
 4. Settings page for notifications.
 
 == Changelog ==
+
+= 2.1.4 =
+* Fixed notifications when no product filter is selected (all products).
+* Retry order detection after connection errors and request timeouts.
+* Prevent duplicate polling loops when activating notifications repeatedly.
+* Stop polling and display an explanation when the session expires or access is denied.
+* Ignore missing, trashed, and invalid orders safely.
+* Use WooCommerce order edit links for HPOS compatibility.
+* Keep active alerts visible until acknowledged and preserve the order table if refresh fails.
+* Acknowledge alerts only after confirmation, so failed polling responses do not consume notifications.
+* Align page and AJAX permissions; protect individual order access.
+* Preserve empty filter selections and bound numeric settings.
+* Avoid full catalog queries during polling; product filters now accept comma-separated product or variation IDs.
+* Improve popup keyboard focus, mobile layout, audio fallback, and order preview handling.
+* Guard settings registration when WooCommerce is unavailable and remove the unused legacy notification handler.
 
 = 2.1.3 =
 * Updated WordPress compatibility metadata to 7.1.5.

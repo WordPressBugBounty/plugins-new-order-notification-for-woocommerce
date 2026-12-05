@@ -1,7 +1,13 @@
 <?php
+if (!defined('ABSPATH')) {
+    exit;
+}
 
 function new_order_notification_support()
 {
+    if (!nonw_user_can_access()) {
+        wp_die(esc_html__('You are not allowed to access this page.', 'new-order-notification-for-woocommerce'));
+    }
     $user = wp_get_current_user();
 
     $content = "<h1>New Order Notification for Woocommerce - Support</h1>";
