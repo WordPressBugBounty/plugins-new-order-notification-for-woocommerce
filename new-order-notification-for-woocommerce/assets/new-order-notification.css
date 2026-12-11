@@ -361,3 +361,44 @@ button.support:hover, a.support:hover {
 .popupEditModal { z-index: 100050; padding: 48px 16px 16px; box-sizing: border-box; }
 .popupEditContent { width: 640px; max-width: 100%; height: auto; max-height: 85vh; box-sizing: border-box; }
 .nonw-ack-error, .nonw-preview-error { color: #b32d2e; }
+
+.nonw-product-picker { max-width: 520px; }
+.nonw-product-picker .select2-container { width: 100% !important; max-width: 100%; }
+
+#customers-new-order-notification .nonw-action-cell {
+    width: 88px;
+    vertical-align: middle;
+}
+#customers-new-order-notification .button.nonw-order-action {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    width: 44px;
+    min-width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 1px solid #2271b1;
+    border-radius: 3px;
+    background: #f6f7f7;
+    color: #2271b1;
+    box-shadow: none;
+    line-height: 1;
+    text-decoration: none;
+    vertical-align: middle;
+}
+#customers-new-order-notification .nonw-order-action .dashicons {
+    width: 20px;
+    height: 20px;
+    font-size: 20px;
+    line-height: 1;
+}
+#customers-new-order-notification .nonw-order-action:hover {
+    background: #f0f0f1;
+    border-color: #135e96;
+    color: #135e96;
+}
+#customers-new-order-notification .nonw-order-action:focus-visible {
+    outline: 2px solid #2271b1;
+    outline-offset: 2px;
+}

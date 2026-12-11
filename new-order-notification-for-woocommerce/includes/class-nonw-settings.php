@@ -104,10 +104,11 @@ class NONW_Settings
 
         add_settings_field(
             'product_ids',
-            'Filter by Product IDs',
+            __('Product Filter', 'new-order-notification-for-woocommerce'),
             ['NONW_Render_Fields', 'multi_select_products'],
             'nonw_settings_filters',
-            'nonw_filters'
+            'nonw_filters',
+            ['label_for' => 'nonw-product-ids']
         );
 
     }

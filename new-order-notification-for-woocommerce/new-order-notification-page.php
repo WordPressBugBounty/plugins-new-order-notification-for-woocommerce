@@ -83,7 +83,8 @@ function getRecentOrderTable($settings)
     ]);
     $content = "<table id='customers-new-order-notification'><thead><tr>";
     foreach ([__('Order ID', 'new-order-notification-for-woocommerce'), __('Date', 'new-order-notification-for-woocommerce'),
-        __('Status', 'new-order-notification-for-woocommerce'), __('Preview/Edit', 'new-order-notification-for-woocommerce')] as $heading) {
+        __('Status', 'new-order-notification-for-woocommerce'), __('Preview', 'new-order-notification-for-woocommerce'),
+        __('Edit', 'new-order-notification-for-woocommerce')] as $heading) {
         $content .= '<th scope="col">' . esc_html($heading) . '</th>';
     }
     $content .= '</tr></thead><tbody>';
@@ -97,8 +98,8 @@ function getRecentOrderTable($settings)
         $date = $order->get_date_created();
         $content .= '<tr><td>' . esc_html($order->get_order_number()) . '</td><td>' . esc_html($date ? $date->date($dateFormat) : '') . '</td>';
         $content .= '<td id="non-status-' . esc_attr($id) . '">' . esc_html($statuses['wc-' . $order->get_status()] ?? $order->get_status()) . '</td>';
-        $content .= '<td><button class="button nonw-preview" type="button" data-order-id="' . esc_attr($id) . '"><span class="dashicons dashicons-visibility" aria-hidden="true"></span><span class="screen-reader-text">' . esc_html__('Preview order', 'new-order-notification-for-woocommerce') . '</span></button> ';
-        $content .= '<a href="' . esc_url($order->get_edit_order_url()) . '" target="_blank" rel="noopener noreferrer"><span class="dashicons dashicons-admin-links" aria-hidden="true"></span><span class="screen-reader-text">' . esc_html__('Open order in a new tab', 'new-order-notification-for-woocommerce') . '</span></a></td></tr>';
+        $content .= '<td class="nonw-action-cell"><button class="button nonw-order-action nonw-preview" type="button" title="' . esc_attr__('Preview order', 'new-order-notification-for-woocommerce') . '" data-order-id="' . esc_attr($id) . '"><span class="dashicons dashicons-visibility" aria-hidden="true"></span><span class="screen-reader-text">' . esc_html__('Preview order', 'new-order-notification-for-woocommerce') . '</span></button></td>';
+        $content .= '<td class="nonw-action-cell"><a class="button nonw-order-action nonw-edit" href="' . esc_url($order->get_edit_order_url()) . '" title="' . esc_attr__('Edit order in a new tab', 'new-order-notification-for-woocommerce') . '" target="_blank" rel="noopener noreferrer"><span class="dashicons dashicons-edit" aria-hidden="true"></span><span class="screen-reader-text">' . esc_html__('Edit order in a new tab', 'new-order-notification-for-woocommerce') . '</span></a></td></tr>';
     }
     return $content . '</tbody></table>';
 }

@@ -9,6 +9,7 @@ class NONW_Settings_Page
     {
         add_action('admin_menu', [__CLASS__, 'menu']);
         add_action('admin_enqueue_scripts', [__CLASS__, 'scripts']);
+        add_action('wp_ajax_nonw_search_products', [__CLASS__, 'search_products']);
     }
 
     public static function menu()
@@ -28,8 +29,13 @@ class NONW_Settings_Page
         if (!$hook_suffix || self::$hook_suffix !== $hook_suffix) {
             return;
         }
+        if (!function_exists('WC')) {
+            return;
+        }
 
         wp_enqueue_script('jquery');
+        wp_enqueue_script('wc-enhanced-select');
+        wp_enqueue_style('nonw-product-select', WC()->plugin_url() . '/assets/css/select2.css', [], WC_VERSION);
         wp_add_inline_script('jquery', "
             jQuery(function($){
                 $('.nonw-tab-link').on('click', function(e){
@@ -37,6 +43,11 @@ class NONW_Settings_Page
                     let tab = $(this).data('tab');
                     $('.nonw-tab-content').hide();
                     $('#'+tab).show();
+                    if (tab === 'tab-filters') {
+                        // Initialize after the hidden tab is visible so search has a usable width.
+                        $('#nonw-product-ids').addClass('wc-product-search');
+                        $(document.body).trigger('wc-enhanced-select-init');
+                    }
                     $('.nonw-tab-link').removeClass('nav-tab-active');
                     $(this).addClass('nav-tab-active');
                 });
@@ -45,10 +56,33 @@ class NONW_Settings_Page
         ");
     }
 
+    public static function search_products()
+    {
+        check_ajax_referer('search-products', 'security');
+        if (!current_user_can('manage_options')) {
+            wp_send_json_error(['message' => __('You are not allowed to search products.', 'new-order-notification-for-woocommerce')], 403);
+        }
+        if (!class_exists('WC_AJAX')) {
+            wp_send_json_error(['message' => __('WooCommerce is unavailable.', 'new-order-notification-for-woocommerce')], 503);
+        }
+        $term = isset($_GET['term']) && is_string($_GET['term']) ? trim(wp_unslash($_GET['term'])) : '';
+        if ($term === '' || strlen($term) > 200) {
+            wp_send_json([]);
+        }
+        // Reuse WooCommerce's searchable product/variation data store and nonce.
+        // Enforce the bound on the server, not only in the dropdown's attributes.
+        $_GET['limit'] = 20;
+        WC_AJAX::json_search_products_and_variations();
+    }
+
     public static function render()
     {
         if (!current_user_can('manage_options')) {
             wp_die(esc_html__('You are not allowed to change settings.', 'new-order-notification-for-woocommerce'));
+        }
+        if (!function_exists('wc_get_product')) {
+            echo '<div class="notice notice-error"><p>' . esc_html__('WooCommerce is unavailable.', 'new-order-notification-for-woocommerce') . '</p></div>';
+            return;
         }
         ?>
         <div class="wrap">

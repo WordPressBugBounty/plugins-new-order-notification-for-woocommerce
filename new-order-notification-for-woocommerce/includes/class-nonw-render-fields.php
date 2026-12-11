@@ -55,7 +55,15 @@ class NONW_Render_Fields
         $opt = getNewOrderNotificationSettings();
         $selected = $opt['product_ids'] ?? [];
 
-        echo "<input id='nonw-product-ids' aria-label='" . esc_attr__('Product or variation IDs', 'new-order-notification-for-woocommerce') . "' type='text' name='nonw_settings[product_ids]' value='" . esc_attr(implode(', ', $selected)) . "' class='regular-text' aria-describedby='nonw-product-help'>";
-        echo '<p id="nonw-product-help" class="description">' . esc_html__('Product or variation IDs, separated by commas. Leave empty to include all products.', 'new-order-notification-for-woocommerce') . '</p>';
+        echo '<div class="nonw-product-picker"><select id="nonw-product-ids" class="nonw-product-search" multiple="multiple" name="nonw_settings[product_ids][]" style="width:100%" data-action="nonw_search_products" data-limit="20" data-minimum_input_length="1" data-allow_clear="true" data-placeholder="' . esc_attr__('Search products by name, SKU or ID', 'new-order-notification-for-woocommerce') . '" aria-label="' . esc_attr__('Product filter', 'new-order-notification-for-woocommerce') . '" aria-describedby="nonw-product-help">';
+        // Only resolve saved selections; never load the entire catalog on page load.
+        foreach ($selected as $id) {
+            $product = wc_get_product($id);
+            $label = $product ? wp_strip_all_tags(rawurldecode($product->get_formatted_name()))
+                : sprintf(__('Product #%d (unavailable)', 'new-order-notification-for-woocommerce'), $id);
+            echo '<option value="' . esc_attr($id) . '" selected="selected">' . esc_html($label) . '</option>';
+        }
+        echo '</select></div>';
+        echo '<p id="nonw-product-help" class="description">' . esc_html__('Search and select products or variations. Leave empty to include all products.', 'new-order-notification-for-woocommerce') . '</p>';
     }
 }
